@@ -1,5 +1,6 @@
 import { clerkClient, currentUser } from "@clerk/nextjs/server";
 import { db } from "./db/prisma";
+import { error } from "./response";
 
 export const checkUser = async () => {
     const user = await currentUser();
@@ -33,7 +34,8 @@ export const checkUser = async () => {
             }
         });
         return newUser;
-    } catch (err) {
+    } catch (err:any) {
         console.error('err:', err);
+        throw error(err.message)
     }
 }

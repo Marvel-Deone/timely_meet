@@ -111,6 +111,10 @@ const EventCard = React.memo<EventCardProps>(({ event, username, is_public, onEv
 
   const handleCopyLink = useCallback(
     (e: React.MouseEvent) => {
+      // navigator.geolocation.getCurrentPosition((position) => {
+      //   console.log('position:', position);
+        
+      // })
       e.stopPropagation()
       navigator.clipboard.writeText(publicEventUrl)
       toast.success("Event link copied to clipboard!")
